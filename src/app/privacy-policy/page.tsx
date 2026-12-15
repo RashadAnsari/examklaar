@@ -14,7 +14,7 @@ const LAST_UPDATED = "13 November 2026";
 const SECTIONS: LegalSection[] = [
   {
     title: "1. Who We Are",
-    content: `ExamKlaar (examklaar.nl) is an online platform that helps people prepare for the Dutch inburgering (civic integration) exam through practice exams and AI-generated feedback. ExamKlaar is a free demo website run from the Netherlands. ExamKlaar decides why and how your personal data is used, which makes it the controller of that data under the General Data Protection Regulation (GDPR).`,
+    content: `ExamKlaar (${site.host}) is an online platform that helps people prepare for the Dutch inburgering (civic integration) exam through practice exams and AI-generated feedback. ExamKlaar is a free demo website run from the Netherlands. ExamKlaar decides why and how your personal data is used, which makes it the controller of that data under the General Data Protection Regulation (GDPR).`,
     footer:
       "Contact: github.com/RashadAnsari/examklaar/issues. We have not appointed a Data Protection Officer, as we are not required to under Article 37 GDPR.",
   },

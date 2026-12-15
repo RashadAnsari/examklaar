@@ -1,2 +1,30 @@
 [build]
   command = "bun run build && bun scripts/migrate.ts"
+
+# examklaar.netlify.app is the main address (SITE_URL). The custom domain is a
+# domain alias on the Netlify site, so send it there permanently, keeping the
+# path. Forced so the rule wins even where a file or page matches the path.
+# Redirect rules cannot read env vars, so the hosts are written out here.
+[[redirects]]
+  from = "https://examklaar.nl/*"
+  to = "https://examklaar.netlify.app/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://examklaar.nl/*"
+  to = "https://examklaar.netlify.app/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.examklaar.nl/*"
+  to = "https://examklaar.netlify.app/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.examklaar.nl/*"
+  to = "https://examklaar.netlify.app/:splat"
+  status = 301
+  force = true

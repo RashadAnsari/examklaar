@@ -61,5 +61,5 @@ tooling ships in the app or runs at request time. The pipelines are local, free 
 
 ## Environment
 
-`.env.example` is the reference. Postgres, Brevo, the exam assets URL and Google AI each need values. The
+`.env.example` is the reference. The site URL, Postgres, Brevo, the exam assets URL and Google AI each need values. The
 file documents what every variable is for.

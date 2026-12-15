@@ -14,7 +14,7 @@ const LAST_UPDATED = "13 November 2026";
 const SECTIONS: LegalSection[] = [
   {
     title: "Article 1. General",
-    content: `ExamKlaar (examklaar.nl) is an online platform providing practice exams and AI-generated feedback for people preparing for the Dutch inburgering (civic integration) exam. ExamKlaar is operated from the Netherlands.`,
+    content: `ExamKlaar (${site.host}) is an online platform providing practice exams and AI-generated feedback for people preparing for the Dutch inburgering (civic integration) exam. ExamKlaar is operated from the Netherlands.`,
     footer:
       "These Terms & Conditions apply to all use of ExamKlaar. By creating an account or using the platform, you agree to them.",
   },
@@ -51,13 +51,11 @@ const SECTIONS: LegalSection[] = [
   },
   {
     title: "Article 5. Free Demo Without Guarantee",
-    content:
-      "ExamKlaar at examklaar.nl is a free demo version. Every registered user can use every exam, including its AI feedback, without a payment method. We do not sell subscriptions and never charge you. The demo is provided as is, without any guarantee: we do not promise that it works correctly, stays available, keeps your data, or keeps running at all, and we may change or stop it at any time.",
+    content: `ExamKlaar at ${site.host} is a free demo version. Every registered user can use every exam, including its AI feedback, without a payment method. We do not sell subscriptions and never charge you. The demo is provided as is, without any guarantee: we do not promise that it works correctly, stays available, keeps your data, or keeps running at all, and we may change or stop it at any time.`,
   },
   {
     title: "Article 6. Open Source",
-    content:
-      "The source code of ExamKlaar is published at github.com/RashadAnsari/examklaar under the GNU Affero General Public License, version 3. That licence covers the code and the exam content in that repository, and you may copy, change and share them under its conditions. These Terms cover your use of the platform at examklaar.nl.",
+    content: `The source code of ExamKlaar is published at github.com/RashadAnsari/examklaar under the GNU Affero General Public License, version 3. That licence covers the code and the exam content in that repository, and you may copy, change and share them under its conditions. These Terms cover your use of the platform at ${site.host}.`,
   },
   {
     title: "Article 7. Acceptable Use",

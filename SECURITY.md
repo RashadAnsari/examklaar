@@ -15,5 +15,5 @@ data, and give us a reasonable time to fix the problem before you disclose it.
 
 ## Supported versions
 
-Only the latest `master`, which is what runs on [examklaar.nl](https://examklaar.nl), receives
+Only the latest `master`, which is what runs on [examklaar.netlify.app](https://examklaar.netlify.app), receives
 security fixes.

@@ -2,6 +2,7 @@ import "server-only";
 import { betterAuth } from "better-auth";
 import { APIError, createAuthMiddleware, getIp } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
+import { site } from "@/config/site";
 import { pool } from "@/lib/db";
 import { sendEmail } from "@/lib/email/mailer";
 import { confirmSignupEmail, resetPasswordEmail } from "@/lib/email/templates";
@@ -22,6 +23,9 @@ const AUDITED_PATHS: Record<string, string> = {
 };
 
 export const auth = betterAuth({
+  // The app's own origin: the links in auth emails and the trusted origin
+  // for requests. Comes from SITE_URL, so it is configured in one place.
+  baseURL: site.url,
   database: pool,
   hooks: {
     // Better Auth deletes an account without a password while the session is
