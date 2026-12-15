@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import type { NextConfig } from "next";
+import { site } from "./src/config/site";
 
 /** Scheme and host of a URL, or empty when it is unset or malformed. */
 function origin(url: string | undefined): string {
@@ -83,6 +84,7 @@ const nextConfig: NextConfig = {
   // Expose public vars to the client bundle (replaces the NEXT_PUBLIC_ convention).
   env: {
     ANALYTICS_GA_MEASUREMENT_ID: process.env.ANALYTICS_GA_MEASUREMENT_ID ?? "",
+    SITE_URL: site.url,
     ORT_WASM_BASE: ortWasmBase,
   },
 };

@@ -21,7 +21,7 @@ with AI feedback on every written and spoken answer.
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169e1?logo=postgresql&logoColor=white)](https://www.postgresql.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.2-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
-[**Live site**](https://examklaar.nl) · [**Documentation**](docs/) · [**Exam format**](docs/exam-format.md) · [**Contributing**](CONTRIBUTING.md)
+[**Live site**](https://examklaar.netlify.app) · [**Documentation**](docs/) · [**Exam format**](docs/exam-format.md) · [**Contributing**](CONTRIBUTING.md)
 
 </div>
 
@@ -91,7 +91,7 @@ make migrate    # apply db/migrations
 make dev        # http://localhost:3000
 ```
 
-Copy `.env.example` to `.env.local` and fill it in. Postgres, Brevo, the exam assets URL and Google AI each
+Copy `.env.example` to `.env.local` and fill it in. The site URL, Postgres, Brevo, the exam assets URL and Google AI each
 need values. The file documents what every variable is for.
 
 The exam audio, images and video are not in git. Download `exam-assets.zip` from the
@@ -99,7 +99,7 @@ The exam audio, images and video are not in git. Download `exam-assets.zip` from
 public bucket, and point `EXAM_ASSETS_BASE_URL` at it. See [Object storage](docs/infrastructure.md#object-storage).
 
 `docker-compose.yml` at the repo root is the local development database only. To self-host, build
-the `Dockerfile`, give the container the variables from `.env.example`, and run `node
+the `Dockerfile` with `--build-arg SITE_URL=<your origin>`, give the container the variables from `.env.example`, and run `node
 scripts/migrate.js` in it after each release.
 
 ### Everyday commands

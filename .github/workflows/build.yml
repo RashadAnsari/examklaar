@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      # Required by next.config.ts. CI never serves the site, so any origin works.
+      SITE_URL: http://localhost:3000
     steps:
       - name: Checkout code
         uses: actions/checkout@v7

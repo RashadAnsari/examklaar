@@ -5,9 +5,11 @@ WORKDIR /app
 ARG GIT_SHA
 ARG NODE_ENV
 ARG ANALYTICS_GA_MEASUREMENT_ID
+ARG SITE_URL
 ENV GIT_SHA=$GIT_SHA
 ENV NODE_ENV=$NODE_ENV
 ENV ANALYTICS_GA_MEASUREMENT_ID=$ANALYTICS_GA_MEASUREMENT_ID
+ENV SITE_URL=$SITE_URL
 
 # next.config.ts derives the Content-Security-Policy media origin from this,
 # and Next writes headers into the build output, so it must be set here too

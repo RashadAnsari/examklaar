@@ -8,7 +8,7 @@ let response = new Response(JSON.stringify({ messageId: "<id>" }), { status: 201
 beforeEach(() => {
   calls = [];
   process.env.BREVO_API_KEY = "test-key";
-  process.env.EMAIL_FROM_ADDRESS = "noreply@examklaar.nl";
+  process.env.EMAIL_FROM_ADDRESS = "noreply@example.com";
   process.env.EMAIL_FROM_NAME = "ExamKlaar";
   globalThis.fetch = (async (url: string, init: RequestInit) => {
     calls.push({ url, init });
@@ -29,7 +29,7 @@ describe("sendEmail", () => {
     expect(calls[0].url).toBe("https://api.brevo.com/v3/smtp/email");
     expect((calls[0].init.headers as Record<string, string>)["api-key"]).toBe("test-key");
     expect(JSON.parse(calls[0].init.body as string)).toEqual({
-      sender: { name: "ExamKlaar", email: "noreply@examklaar.nl" },
+      sender: { name: "ExamKlaar", email: "noreply@example.com" },
       to: [{ email: "a@b.nl" }],
       subject: "Hi",
       htmlContent: "<p>Hi</p>",
