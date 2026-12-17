@@ -33,7 +33,7 @@
       "options": [
         "De afspraak is verzet naar tien uur.",
         "De afspraak gaat niet door.",
-        "De man moet betalen."
+        "De patiënt moet betalen."
       ],
       "correctAnswer": 1
     },
@@ -47,7 +47,7 @@
     {
       "id": "q6",
       "type": "multiple_choice",
-      "content": "<p><em>Telefonisch bericht van tandartspraktijk De Linde op de voicemail.</em></p><p><em>Lees eerst de vraag.<br>Luister daarna naar de tekst.</em></p><hr style=\"margin: 1.5rem 0;\"><audio controls style=\"width: 100%; margin: 0.75rem 0; display: block;\"><source src=\"{{EXAM_ASSETS_BASE_URL}}/listening/a2/exam-1/ad131718-df4a-43c9-9139-82b54ed8a2b9.mp3\" type=\"audio/mpeg\" /></audio><hr style=\"margin: 1.5rem 0;\"><p><strong>Wat moet de man doen?</strong></p>",
+      "content": "<p><em>Telefonisch bericht van tandartspraktijk De Linde op de voicemail.</em></p><p><em>Lees eerst de vraag.<br>Luister daarna naar de tekst.</em></p><hr style=\"margin: 1.5rem 0;\"><audio controls style=\"width: 100%; margin: 0.75rem 0; display: block;\"><source src=\"{{EXAM_ASSETS_BASE_URL}}/listening/a2/exam-1/ad131718-df4a-43c9-9139-82b54ed8a2b9.mp3\" type=\"audio/mpeg\" /></audio><hr style=\"margin: 1.5rem 0;\"><p><strong>Wat moet de patiënt doen?</strong></p>",
       "options": ["terugbellen", "langskomen", "een e-mail sturen"],
       "correctAnswer": 0
     },

@@ -30,13 +30,13 @@
       "id": "q4",
       "type": "multiple_choice",
       "content": "<p><em>Telefonisch bericht van garage Jansen (voicemail).</em></p><p><em>Lees eerst de vraag.<br>Luister daarna naar de tekst.</em></p><hr style=\"margin: 1.5rem 0;\"><audio controls style=\"width: 100%; margin: 0.75rem 0; display: block;\"><source src=\"{{EXAM_ASSETS_BASE_URL}}/listening/a2/exam-3/9e23aa9f-d4b5-462b-b8df-9fe85e265380.mp3\" type=\"audio/mpeg\" /></audio><hr style=\"margin: 1.5rem 0;\"><p><strong>Waarom belt de garage?</strong></p>",
-      "options": ["De auto is klaar.", "De man moet een afspraak maken.", "De auto is kapot."],
+      "options": ["De auto is klaar.", "De klant moet een afspraak maken.", "De auto is kapot."],
       "correctAnswer": 0
     },
     {
       "id": "q5",
       "type": "multiple_choice",
-      "content": "<p><em>Telefonisch bericht van garage Jansen (voicemail).</em></p><p><em>Lees eerst de vraag.<br>Luister daarna naar de tekst.</em></p><hr style=\"margin: 1.5rem 0;\"><audio controls style=\"width: 100%; margin: 0.75rem 0; display: block;\"><source src=\"{{EXAM_ASSETS_BASE_URL}}/listening/a2/exam-3/9e23aa9f-d4b5-462b-b8df-9fe85e265380.mp3\" type=\"audio/mpeg\" /></audio><hr style=\"margin: 1.5rem 0;\"><p><strong>Tot hoe laat kan hij de auto vandaag ophalen?</strong></p>",
+      "content": "<p><em>Telefonisch bericht van garage Jansen (voicemail).</em></p><p><em>Lees eerst de vraag.<br>Luister daarna naar de tekst.</em></p><hr style=\"margin: 1.5rem 0;\"><audio controls style=\"width: 100%; margin: 0.75rem 0; display: block;\"><source src=\"{{EXAM_ASSETS_BASE_URL}}/listening/a2/exam-3/9e23aa9f-d4b5-462b-b8df-9fe85e265380.mp3\" type=\"audio/mpeg\" /></audio><hr style=\"margin: 1.5rem 0;\"><p><strong>Tot hoe laat kan de klant de auto vandaag ophalen?</strong></p>",
       "options": ["tot acht uur", "tot zes uur", "tot vijf uur"],
       "correctAnswer": 1
     },
@@ -57,8 +57,8 @@
     {
       "id": "q8",
       "type": "multiple_choice",
-      "content": "<p><em>Omroepbericht op het vliegveld.</em></p><p><em>Lees eerst de vraag.<br>Luister daarna naar de tekst.</em></p><hr style=\"margin: 1.5rem 0;\"><audio controls style=\"width: 100%; margin: 0.75rem 0; display: block;\"><source src=\"{{EXAM_ASSETS_BASE_URL}}/listening/a2/exam-3/b9799bde-3370-4808-ac05-d3c1751e620f.mp3\" type=\"audio/mpeg\" /></audio><hr style=\"margin: 1.5rem 0;\"><p><strong>Naar welke gate moeten de reizigers?</strong></p>",
-      "options": ["gate 4", "gate 2", "gate 7", "gate 12"],
+      "content": "<p><em>Omroepbericht op het vliegveld.</em></p><p><em>Lees eerst de vraag.<br>Luister daarna naar de tekst.</em></p><hr style=\"margin: 1.5rem 0;\"><audio controls style=\"width: 100%; margin: 0.75rem 0; display: block;\"><source src=\"{{EXAM_ASSETS_BASE_URL}}/listening/a2/exam-3/b9799bde-3370-4808-ac05-d3c1751e620f.mp3\" type=\"audio/mpeg\" /></audio><hr style=\"margin: 1.5rem 0;\"><p><strong>Naar welke vertrekpoort moeten de reizigers?</strong></p>",
+      "options": ["vertrekpoort 4", "vertrekpoort 2", "vertrekpoort 7", "vertrekpoort 12"],
       "correctAnswer": 3
     },
     {
@@ -162,7 +162,7 @@
     {
       "id": "q23",
       "type": "multiple_choice",
-      "content": "<p><em>Gesprek van een buurman en zijn buurvrouw Wendy.</em></p><p><em>Lees eerst de vraag.<br>Luister daarna naar de tekst.</em></p><hr style=\"margin: 1.5rem 0;\"><audio controls style=\"width: 100%; margin: 0.75rem 0; display: block;\"><source src=\"{{EXAM_ASSETS_BASE_URL}}/listening/a2/exam-3/720d3007-e71d-45f5-b8b7-e14288ac5183.mp3\" type=\"audio/mpeg\" /></audio><hr style=\"margin: 1.5rem 0;\"><p><strong>Wat vraagt de buurman aan Wendy?</strong></p>",
+      "content": "<p><em>Gesprek van een buurman en zijn buurvrouw Wendy.</em></p><p><em>Lees eerst de vraag.<br>Luister daarna naar de tekst.</em></p><hr style=\"margin: 1.5rem 0;\"><audio controls style=\"width: 100%; margin: 0.75rem 0; display: block;\"><source src=\"{{EXAM_ASSETS_BASE_URL}}/listening/a2/exam-3/720d3007-e71d-45f5-b8b7-e14288ac5183.mp3\" type=\"audio/mpeg\" /></audio><hr style=\"margin: 1.5rem 0;\"><p><strong>Wat biedt Wendy aan?</strong></p>",
       "options": ["op zijn hond letten", "een pakket aannemen", "boodschappen doen"],
       "correctAnswer": 1
     },

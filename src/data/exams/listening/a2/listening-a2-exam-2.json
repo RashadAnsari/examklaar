@@ -23,7 +23,7 @@
       "id": "q3",
       "type": "multiple_choice",
       "content": "<p><em>Telefoongesprek van mevrouw Visser met de assistent van de huisarts.</em></p><p><em>Lees eerst de vraag.<br>Luister daarna naar de tekst.</em></p><hr style=\"margin: 1.5rem 0;\"><audio controls style=\"width: 100%; margin: 0.75rem 0; display: block;\"><source src=\"{{EXAM_ASSETS_BASE_URL}}/listening/a2/exam-2/f414cbed-0af2-4062-8f75-2bd92aafab31.mp3\" type=\"audio/mpeg\" /></audio><hr style=\"margin: 1.5rem 0;\"><p><strong>Hoe laat is de afspraak?</strong></p>",
-      "options": ["kwart over tien", "half vijf", "kwart voor vijf", "half tien"],
+      "options": ["tien uur", "half vijf", "kwart voor vijf", "half tien"],
       "correctAnswer": 1
     },
     {
@@ -138,7 +138,7 @@
     {
       "id": "q19",
       "type": "multiple_choice",
-      "content": "<p><em>Het weerbericht op de radio.</em></p><p><em>Lees eerst de vraag.<br>Luister daarna naar de tekst.</em></p><hr style=\"margin: 1.5rem 0;\"><audio controls style=\"width: 100%; margin: 0.75rem 0; display: block;\"><source src=\"{{EXAM_ASSETS_BASE_URL}}/listening/a2/exam-2/bbc6aba1-f033-44b9-953b-00fa00e03ec4.mp3\" type=\"audio/mpeg\" /></audio><hr style=\"margin: 1.5rem 0;\"><p><strong>Waar strooit de gemeente zout?</strong></p>",
+      "content": "<p><em>Het weerbericht op de radio.</em></p><p><em>Lees eerst de vraag.<br>Luister daarna naar de tekst.</em></p><hr style=\"margin: 1.5rem 0;\"><audio controls style=\"width: 100%; margin: 0.75rem 0; display: block;\"><source src=\"{{EXAM_ASSETS_BASE_URL}}/listening/a2/exam-2/bbc6aba1-f033-44b9-953b-00fa00e03ec4.mp3\" type=\"audio/mpeg\" /></audio><hr style=\"margin: 1.5rem 0;\"><p><strong>Op welke wegen komt zout?</strong></p>",
       "options": ["alleen op de grote wegen", "nergens", "op alle wegen"],
       "correctAnswer": 0
     },
