@@ -1,18 +1,27 @@
 # Grading models
 
-The AI grader in `src/lib/exam/grader.ts` follows the official DUO assessment models for the A2
-inburgeringsexamen. Change the grader only to match these documents, and replace them when DUO
-publishes a new version. The `grade-a2-exam` skill in `.agents/skills/` carries the same rubric text
-for agents outside the app; copy every grader change into it, or `bun test` fails.
+The [grader](../../lib/exam/grader.ts) uses `rubricFor` to select one of three A2 assessment
+models. A writing question uses the form model only when `"form": true`. Speaking scores use
+the candidate's transcript, so pronunciation and fluency are estimates.
 
-| File                                                                       | Used for                                  | Max points |
-| -------------------------------------------------------------------------- | ----------------------------------------- | ---------- |
-| `duo-beoordelingsmodel-schrijven-a2-vrij-schrijven-en-correspondentie.pdf` | Writing: messages, letters and open texts | 10         |
-| `duo-beoordelingsmodel-schrijven-a2-formulier.pdf`                         | Writing: the form task (`"form": true`)   | 7          |
-| `duo-beoordelingsmodel-spreken-a2.pdf`                                     | Speaking, every answer                    | 12         |
+The [DUO source page](https://duo.nl/zakelijk/inburgering-ketenpartners/wet-inburgering-2021/examens-wi2021/examen-doen-wi2021.jsp#beoordelingsmodellen-en-eindtermen)
+lists the original PDFs. The files below match those downloads.
 
-Source: [DUO Zakelijk, beoordelingsmodellen en eindtermen](https://duo.nl/zakelijk/inburgering-ketenpartners/examens/inburgeringsexamen/beoordelingsmodellen-en-eindtermen.jsp),
-downloaded 2026-10-11. DUO publishes no B1 models and no other grading documents for these exams.
+| File                                                                                                                                                   | Used for                                  | Max points |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- | ---------- |
+| [duo-beoordelingsmodel-schrijven-a2-vrij-schrijven-en-correspondentie.pdf](./duo-beoordelingsmodel-schrijven-a2-vrij-schrijven-en-correspondentie.pdf) | Writing: messages, letters and open texts | 10         |
+| [duo-beoordelingsmodel-schrijven-a2-formulier.pdf](./duo-beoordelingsmodel-schrijven-a2-formulier.pdf)                                                 | Writing: the form task (`"form": true`)   | 7          |
+| [duo-beoordelingsmodel-spreken-a2.pdf](./duo-beoordelingsmodel-spreken-a2.pdf)                                                                         | Speaking, every answer                    | 12         |
+
+## Updating the rubrics
+
+Compare the source PDFs with the local copies before changing a rubric. Keep the assessment,
+scoring and correction text identical in the grader and the
+[standalone grading skill](../../../.agents/skills/grade-a2-exam/SKILL.md).
+[Grader tests](../../lib/exam/grader.test.ts) check that text, the form flag and media annotations.
+Run `make local` after edits.
+
+Practice pass marks are separate from the rubric. See [scoring](../../../docs/exam-format.md#per-skill-conventions).
 
 ## Not used
 

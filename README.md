@@ -4,10 +4,9 @@
 
 # ExamKlaar
 
-**Pass your Dutch inburgering exam with confidence**
+**Dutch inburgering practice exams**
 
-Realistic, timed mock exams for all five components of the Dutch civic integration exam,
-with AI feedback on every written and spoken answer.
+Timed practice for reading, listening, writing, speaking and knowledge of Dutch society.
 
 [![Build](https://github.com/RashadAnsari/examklaar/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/RashadAnsari/examklaar/actions/workflows/build.yml)
 [![Exams](https://img.shields.io/badge/practice_exams-25-1b6b4a)](src/data/exams)
@@ -33,39 +32,30 @@ with AI feedback on every written and spoken answer.
 
 ## What it is
 
-Most people who move to the Netherlands from outside the EU have to pass the _inburgeringsexamen_,
-five separate exams administered by DUO. DUO offers a few official practice exams, but its writing
-and speaking practice gives no personal score or corrections, and the real exam reports only pass or
-fail.
+ExamKlaar is a free, open-source practice app with 25 original exams. Each language skill has
+five A2 exams. The five KNM exams cover Dutch society and have no language level.
 
-ExamKlaar fills that gap with more practice in the format of the real exam: the same structure,
-the same timer, the same question types, the same media. Reading, listening and KNM are scored
-instantly. Writing and speaking are graded by an AI examiner applying the official DUO assessment
-models, with a score per aspect and every mistake corrected, so a candidate finds out where they
-stand before paying €250 for the five exams at DUO. The pass marks are practice targets: DUO
-publishes no cut scores.
-
-ExamKlaar is free and open source. There is no paid plan and no payment code.
+The app checks multiple-choice answers against an answer key. For writing and speaking, it gives
+AI feedback using the [DUO assessment models](src/data/grading/README.md). The browser transcribes
+spoken answers locally. The grader sees the transcript, so pronunciation and fluency scores are
+estimates. All pass marks are practice targets.
 
 ## The five components
 
-| Component                                   | What the candidate does                                              | How it is scored                   |
-| ------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------- |
-| **KNM** (_Kennis Nederlandse Maatschappij_) | Answers questions on Dutch society, history, culture and civic rules | Instantly, per answer key          |
-| **Lezen** (Reading)                         | Reads Dutch texts and answers comprehension questions                | Instantly, per answer key          |
-| **Luisteren** (Listening)                   | Listens to Dutch audio fragments and answers questions on them       | Instantly, per answer key          |
-| **Schrijven** (Writing)                     | Writes short Dutch texts to a prompt                                 | AI examiner, DUO assessment models |
-| **Spreken** (Speaking)                      | Records spoken answers to a video or audio prompt                    | AI examiner, DUO assessment model  |
-
-Five exams per component, 25 in total, all at A2 level. KNM has no level, matching DUO.
+| Component                                          | What the candidate does                                              | How it is scored                   |
+| -------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------- |
+| **KNM** (_Kennis van de Nederlandse Maatschappij_) | Answers questions on Dutch society, history, culture and civic rules | Instantly, per answer key          |
+| **Lezen** (Reading)                                | Reads Dutch texts and answers comprehension questions                | Instantly, per answer key          |
+| **Luisteren** (Listening)                          | Listens to Dutch audio fragments and answers questions on them       | Instantly, per answer key          |
+| **Schrijven** (Writing)                            | Writes short Dutch texts to a prompt                                 | AI examiner, DUO assessment models |
+| **Spreken** (Speaking)                             | Responds to a presenter video or describes and compares pictures     | AI examiner, DUO assessment model  |
 
 ## How it works
 
 1. **Sign up** and confirm the email address. Every exam is free.
-2. **Pick a component and an exam.** The exam opens with the real timer and no way to pause.
-3. **Submit.** Closed questions score immediately, written and spoken answers go to the AI examiner.
-4. **Review.** Every question is replayable next to the correct answer, the candidate's own answer,
-   and the examiner's feedback, including the transcript for speaking.
+2. **Pick a component and an exam.** The countdown runs continuously.
+3. **Submit.** The app scores multiple-choice answers immediately and sends written answers and transcripts for grading.
+4. **Review.** Compare answers with the key or read the feedback and corrections. Speaking reviews include the transcript.
 
 ## Tech stack
 
@@ -80,27 +70,34 @@ Five exams per component, 25 in total, all at A2 level. KNM has no level, matchi
 | Speech         | Transcription in the browser with Transformers.js           |
 | Storage        | Neon Object Storage, one public bucket for exam media       |
 | Email          | Brevo HTTP API                                              |
-| Deployment     | Docker image built from `Dockerfile`                        |
+| Deployment     | Netlify for the live site, Docker for self-hosting          |
 
 ## Quick start
 
+Use Bun, Node.js and Docker Compose. Run these commands from the repository root.
+
 ```bash
-bun install
-make up         # local Postgres on port 5432
-make migrate    # apply db/migrations
-make dev        # http://localhost:3000
+bun install --frozen-lockfile
+cp -n .env.example .env.local
+make up
 ```
 
-Copy `.env.example` to `.env.local` and fill it in. The site URL, Postgres, Brevo, the exam assets URL and Google AI each
-need values. The file documents what every variable is for.
+Set `BETTER_AUTH_SECRET` in `.env.local` using `openssl rand -base64 32`. The example already points
+to the local Postgres database and `http://localhost:3000`. Set the Brevo key and verified sender
+for account confirmation, and `GOOGLE_API_KEY` for writing and speaking feedback.
 
-The exam audio, images and video are not in git. Download `exam-assets.zip` from the
-[latest release](https://github.com/RashadAnsari/examklaar/releases/latest), upload its contents to a
-public bucket, and point `EXAM_ASSETS_BASE_URL` at it. See [Object storage](docs/infrastructure.md#object-storage).
+For listening and speaking, [install the matching exam assets](docs/exam-assets.md) and set
+`EXAM_ASSETS_BASE_URL` to the public bucket root. The media files ship separately from Git.
 
-`docker-compose.yml` at the repo root is the local development database only. To self-host, build
-the `Dockerfile` with `--build-arg SITE_URL=<your origin>`, give the container the variables from `.env.example`, and run `node
-scripts/migrate.js` in it after each release.
+Apply the migrations once Postgres is ready, then start the app.
+
+```bash
+make migrate
+make dev
+```
+
+Open [localhost:3000](http://localhost:3000). See [Infrastructure](docs/infrastructure.md)
+for environment settings, Netlify and Docker.
 
 ### Everyday commands
 
@@ -115,8 +112,8 @@ scripts/migrate.js` in it after each release.
 | `make db-shell`  | `psql` into the local database                        |
 | `make up`/`down` | Start or stop the local database                      |
 
-Run `make local` before every commit. CI runs the same targets, so a check that passes locally
-passes there too.
+Run `make local` before committing. It can reformat files. [CI](.github/workflows/build.yml)
+checks lint, formatting, types and tests, then runs `make build`.
 
 ## Project structure
 
@@ -136,19 +133,11 @@ test/               test setup and the stub Postgres pool
 
 ## Documentation
 
-The full index lives in [`docs/`](docs/README.md).
+The [documentation index](docs/README.md) covers setup, exam authoring and media generation.
+Start with the [exam format](docs/exam-format.md) for question changes or the
+[asset guide](docs/exam-assets.md) for release downloads, checksums and packaging.
 
-| Guide                                                    | What it covers                                                   |
-| -------------------------------------------------------- | ---------------------------------------------------------------- |
-| [Exam JSON format](docs/exam-format.md)                  | The schema, per-skill conventions and asset rules for exam data  |
-| [A2 exam generation runbook](docs/a2-exam-generation.md) | How to author a new A2 exam for any component                    |
-| [Dutch text-to-speech](docs/dutch-text-to-speech.md)     | Generating spoken Dutch audio locally for listening and speaking |
-| [Image generation](docs/image-generation.md)             | Generating exam scene images locally                             |
-| [Video generation](docs/video-generation.md)             | Generating talking-head video for speaking Part 1 prompts        |
-| [Infrastructure](docs/infrastructure.md)                 | Database, auth, object storage and the media policy              |
-
-[`AGENTS.md`](AGENTS.md) holds the conventions every change in this repository follows, for people
-and for coding agents alike. Read it before touching code.
+Read [AGENTS.md](AGENTS.md) for project conventions and verification steps.
 
 ## Project skills
 

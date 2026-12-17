@@ -38,8 +38,10 @@ Research what the runbook does not give you (vocabulary range, KNM eindtermen, c
      (`docs/image-generation.md`).
    - speaking Part 1: per prompt, an MP3 (`docs/dutch-text-to-speech.md`), then a talking-head MP4
      from that MP3 and a presenter portrait (`docs/video-generation.md`). One portrait per voice,
-     made with `image_gen`. Videos take about 15 minutes each; tell the user before starting.
-4. **Verify** that every `{{EXAM_ASSETS_BASE_URL}}` reference resolves to a staged file.
+     made with `image_gen`. Tell the user before starting the CPU render.
+4. **Verify** each `{{EXAM_ASSETS_BASE_URL}}` reference against the staged files. Follow
+   [the media review checklist](../../../docs/exam-assets.md#review-the-media) with the final
+   files and every linked question. Keep the scripts and prompts outside the asset tree.
 5. **Run `make local`** and fix what it reports.
 6. **Review.** Spawn the `exam_reviewer` agent with the JSON path and the assets folder (or "no
    assets"). Apply its fixes and resolve what it flags.
@@ -47,5 +49,5 @@ Research what the runbook does not give you (vocabulary range, KNM eindtermen, c
 ## Report
 
 - The JSON path.
-- For listening and speaking: the assets folder, to upload to the root of the `exam-assets` bucket.
-- For speaking: the prompt used for each image UUID.
+- For listening and speaking: the staged assets folder and each recording's script and voice.
+- For speaking: the prompt for each image UUID and the portrait used for each voice.

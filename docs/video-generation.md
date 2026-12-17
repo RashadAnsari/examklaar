@@ -7,15 +7,15 @@ speaking Part 1 prompts, locally with [SadTalker](https://github.com/OpenTalker/
 CPU. The audio comes from [`dutch-text-to-speech.md`](./dutch-text-to-speech.md), the portrait from
 [`image-generation.md`](./image-generation.md). `ffmpeg` converts the audio and re-encodes the video.
 
-## One time setup
+## One-time setup on macOS
 
 SadTalker lives at `~/.cache/examklaar-sadtalker` with its own Python 3.11 virtualenv and ~3 GB of
 weights. Requires `uv` (`brew install uv`) and `ffmpeg`. Do not install from the upstream
 `requirements.txt`: the script below pins working versions, installs the numpy 1.x set last, and
 patches the sources for current dependencies.
 
-Save it as `~/.cache/examklaar-sadtalker/setup.sh` and run it with `bash`. Rerunning it repairs a
-broken install without downloading again.
+Create the directory with `mkdir -p ~/.cache/examklaar-sadtalker`, then save the script as
+`~/.cache/examklaar-sadtalker/setup.sh` and run it with Bash. The script reuses existing weights.
 
 ```bash
 #!/bin/bash
@@ -50,6 +50,13 @@ sed -i '' 's/dtype=np\.int)/dtype=int)/g; s/np\.float)/float)/g' "$FAU"
 sed -i '' 's/trans_params = np.array(\[w0, h0, s, t\[0\], t\[1\]\])/trans_params = np.array([w0, h0, s, float(t[0]), float(t[1])])/' src/face3d/util/preprocess.py
 sed -i '' 's/Image.ANTIALIAS/Image.LANCZOS/' src/utils/croper.py
 
+# These pinned libraries load local data with pkg_resources, which can be absent.
+LIB=.venv/lib/python3.11/site-packages
+sed -i '' -e '/^from pkg_resources import resource_filename$/d' \
+  -e 's/resource_filename(__name__, /Path(__file__).parent.joinpath(/g' "$LIB/librosa/util/files.py"
+sed -i '' -e 's/^import pkg_resources$/from pathlib import Path/' \
+  -e 's/pkg_resources.resource_filename(__name__, /Path(__file__).parent.joinpath(/g' "$LIB/resampy/filters.py"
+
 mkdir -p checkpoints gfpgan/weights
 dl() {
   if [ ! -s "$2" ]; then
@@ -66,7 +73,7 @@ dl https://github.com/xinntao/facexlib/releases/download/v0.1.0/detection_Resnet
 dl https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.4.pth gfpgan/weights/GFPGANv1.4.pth
 dl https://github.com/xinntao/facexlib/releases/download/v0.2.2/parsing_parsenet.pth gfpgan/weights/parsing_parsenet.pth
 
-.venv/bin/python -c "import face_alignment, basicsr, kornia, librosa, safetensors, torch; print('imports OK')"
+.venv/bin/python -c "import face_alignment, basicsr, kornia, librosa, resampy, safetensors, torch; resampy.filters.get_filter('kaiser_best')"
 echo SETUP_READY
 ```
 
@@ -90,32 +97,38 @@ detail, no text, no watermark
 
 ## Rendering one video
 
-SadTalker wants WAV audio.
+Start in the directory containing `prompt.mp3` and `presenter.png`. Save a copy of the exact
+Dutch prompt with its voice and portrait so the same presenter can be reused.
 
 ```bash
-WORK=~/.cache/examklaar-sadtalker
-ffmpeg -y -i prompt.mp3 "$WORK/prompt.wav"
-
-cd "$WORK/SadTalker"
-.venv/bin/python inference.py \
-  --driven_audio ../prompt.wav \
-  --source_image ../presenter.png \
-  --result_dir ../results \
-  --size 256 --preprocess full --still --cpu
+(
+  set -eu
+  WORK=~/.cache/examklaar-sadtalker
+  cp presenter.png "$WORK/presenter.png"
+  ffmpeg -y -i prompt.mp3 -ar 16000 -ac 1 "$WORK/prompt.wav"
+  cd "$WORK/SadTalker"
+  .venv/bin/python inference.py \
+    --driven_audio ../prompt.wav \
+    --source_image ../presenter.png \
+    --result_dir ../results \
+    --size 256 --preprocess full --still --cpu
+)
 ```
 
 - `--preprocess full --still` keeps the whole portrait in frame with minimal head motion.
-- About 15 minutes per clip. `--size 512` or `--enhancer gfpgan` sharpen the face at 2 to 4 times
-  the render time.
+- Render time depends on CPU and prompt length. A nine-second clip took about 20 minutes during the v1.0.1 review.
 
 The result lands at `results/<timestamp>.mp4`.
 
 ## Re-encode and name the output
 
-Re-encode to H.264 for browser playback and name the file as a fresh lowercase UUID:
+Use the full-frame output. Replace `<timestamp>` with the run's timestamp. For an existing prompt,
+keep its UUID. For a new prompt, generate one as shown below.
 
 ```bash
-ffmpeg -y -i "$WORK/results/<timestamp>.mp4" \
+WORK=~/.cache/examklaar-sadtalker
+ffmpeg -i "$WORK/results/<timestamp>.mp4" -i "$WORK/prompt.wav" \
+  -map 0:v:0 -map 1:a:0 \
   -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart \
   "$(uuidgen | tr '[:upper:]' '[:lower:]').mp4"
 ```
@@ -123,7 +136,10 @@ ffmpeg -y -i "$WORK/results/<timestamp>.mp4" \
 Put it in `exam-export/assets/speaking/a2/exam-<n>/` and reference it with the Part 1 `<video>`
 markup from [`a2-exam-generation.md`](./a2-exam-generation.md).
 
-## Batching
+## Review
 
-Render one clip at a time (each run uses the whole CPU), then re-encode all results. Delete the
-`results/` folders once the UUID files are staged.
+Render one prompt at a time because the commands reuse the same working files. Watch the final
+MP4 with sound. Check that the voice matches the portrait used for that speaker in the other clips,
+the mouth moves with the speech and the complete prompt matches `data-transcription`. For a
+portrait-only correction, the original MP4 can supply the second input to FFmpeg. Use `-c:a copy`
+to preserve its AAC track and compare the audio before and after the edit.

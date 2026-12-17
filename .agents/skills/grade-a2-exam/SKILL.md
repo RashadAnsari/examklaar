@@ -47,8 +47,9 @@ of it in your feedback.
 | The candidate fills in a form: name, address, date and other fields      | Writing, form        | 7          |
 | The candidate writes a message, e-mail, letter, note or short text       | Writing, free / mail | 10         |
 
-If you cannot tell which one fits, ask. These are the A2 models; DUO publishes no others. If the
-question is meant for another level, grade it on these models anyway and say so.
+If you cannot tell which model fits, ask. For a question from another level, explain that the
+estimate uses the A2 rubric. For speaking, explain that pronunciation and fluency are estimates
+based on the transcript.
 
 ## 3. Grade
 

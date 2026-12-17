@@ -20,10 +20,11 @@ skill in `src/data/exams/`.
 
 ## Check and fix, in order
 
-1. **Structure.** Valid JSON; `id` equals the file name; `level` is `"A2"` (`null` for knm); count and
+1. **Structure.** Valid JSON; `id` equals the file name without `.json`; `level` is `"A2"` (`null` for knm); count and
    `timeLimitMinutes` match the table; question ids are unique.
 2. **Questions.** Multiple choice: non-empty `options`, `correctAnswer` in range and genuinely
-   correct. Writing and speaking: `options` and `correctAnswer` are `null`.
+   correct. Writing and speaking: `options` and `correctAnswer` are `null`. Exactly one writing task
+   per exam has `form` set to true. Other tasks omit it.
 3. **Answer spread (multiple choice).** Correct positions spread roughly evenly, none unused or
    dominating. To fix, reorder a question's `options` and update `correctAnswer`, keeping the correct
    option by its text.
@@ -33,7 +34,10 @@ skill in `src/data/exams/`.
    and check the description matches it and leaves out nothing a candidate could mention.
    KNM has no media.
 5. **Assets.** Every `{{EXAM_ASSETS_BASE_URL}}` reference is `/<skill>/a2/exam-<n>/<uuid>.<ext>` and
-   resolves to a file in `exam-export/assets/`. Flag a missing file; never invent one.
+   resolves to a file in the supplied assets folder. Follow the media review in `docs/exam-assets.md`.
+   Play each recording against all linked questions. Watch each video with sound and compare the
+   presenter with other clips using the same voice. Check multi-image questions in order. Flag
+   missing files and any media you could not inspect.
 6. **Content.** A2 Dutch, one defensible answer with near-miss distractors, themes spread, nothing
    repeated from the other exams of the skill; knm covers the 8 themes about evenly. Rewrite failing items in place,
    keeping their `id` and asset references.

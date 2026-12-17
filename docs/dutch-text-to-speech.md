@@ -5,21 +5,20 @@
 Turns Dutch text into MP3 audio locally with [Piper](https://github.com/OHF-Voice/piper1-gpl), for
 listening fragments and speaking prompts. `ffmpeg` handles silence, concatenation, and encoding.
 
-## One time setup
+## One-time setup on macOS
 
 ```bash
-brew install espeak-ng ffmpeg
-python3.13 -m venv .venv
-.venv/bin/pip install --upgrade pip
-.venv/bin/pip install piper-tts
+brew install espeak-ng ffmpeg uv
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python piper-tts
 mkdir -p .venv/voices
 .venv/bin/python -m piper.download_voices \
   --download-dir .venv/voices \
   nl_NL-pim-medium nl_NL-ronnie-medium nl_BE-nathalie-medium
 ```
 
-Every Piper command needs `ESPEAK_DATA_PATH=/opt/homebrew/share/espeak-ng-data`; without it Piper
-fails looking for its phoneme data.
+Run the examples from the directory containing `.venv`. The commands use Homebrew's eSpeak
+data path on both Apple Silicon and Intel Macs.
 
 | Voice                   | Accent            | Sound      |
 | ----------------------- | ----------------- | ---------- |
@@ -30,9 +29,9 @@ fails looking for its phoneme data.
 ## Rendering one piece of text
 
 ```bash
-export ESPEAK_DATA_PATH=/opt/homebrew/share/espeak-ng-data
-echo "Goedemorgen, waarmee kan ik u helpen?" \
-  | .venv/bin/piper -m .venv/voices/nl_NL-ronnie-medium.onnx -f line.wav
+export ESPEAK_DATA_PATH="$(brew --prefix espeak-ng)/share/espeak-ng-data"
+.venv/bin/python -m piper -m .venv/voices/nl_NL-ronnie-medium.onnx -f line.wav \
+  -- "Goedemorgen, waarmee kan ik u helpen?"
 ffmpeg -y -i line.wav -codec:a libmp3lame -qscale:a 3 "$(uuidgen).mp3"
 ```
 
@@ -43,44 +42,42 @@ one MP3. The script reads `VOICE<TAB>TEXT` lines on stdin:
 
 ```bash
 #!/usr/bin/env bash
-# Usage: ./render.sh "$(uuidgen).mp3" < script.tsv
+# Usage: bash render.sh "$(uuidgen).mp3" < script.tsv
 set -euo pipefail
-export ESPEAK_DATA_PATH=/opt/homebrew/share/espeak-ng-data
-PIPER=.venv/bin/piper
+export ESPEAK_DATA_PATH="$(brew --prefix espeak-ng)/share/espeak-ng-data"
 VOICES=.venv/voices
 OUT=${1:?usage: render.sh <uuid>.mp3 < script.tsv}
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-ffmpeg -y -loglevel error -f lavfi -i anullsrc=r=22050:cl=mono -t 0.45 "$work/sil.wav"
+ffmpeg -nostdin -y -loglevel error -f lavfi -i anullsrc=r=22050:cl=mono -t 0.45 "$work/sil.wav"
 
-list="$work/list.txt"; : > "$list"
+list="$work/list.txt"
 i=0
-while IFS=$'\t' read -r voice text; do
+while IFS=$'\t' read -r voice text || [ -n "${voice:-}" ]; do
   [ -z "${voice:-}" ] && continue
   printf -v idx '%03d' "$i"
-  echo "$text" | "$PIPER" -m "$VOICES/$voice.onnx" -f "$work/seg_$idx.wav" >/dev/null 2>&1
+  .venv/bin/python -m piper -m "$VOICES/$voice.onnx" -f "$work/seg_$idx.wav" -- "$text"
+  if [ "$i" -gt 0 ]; then echo "file '$work/sil.wav'" >> "$list"; fi
   echo "file '$work/seg_$idx.wav'" >> "$list"
-  echo "file '$work/sil.wav'"      >> "$list"
   i=$((i+1))
 done
 
-ffmpeg -y -loglevel error -f concat -safe 0 -i "$list" \
+ffmpeg -nostdin -y -loglevel error -f concat -safe 0 -i "$list" \
   -ar 22050 -ac 1 -codec:a libmp3lame -qscale:a 3 "$OUT"
 echo "wrote $OUT ($i segments)"
 ```
 
-Example `script.tsv`:
+Save the script as `render.sh`. Use a literal tab between each voice and its line in `script.tsv`.
 
 ```
-nl_NL-ronnie-medium	Gesprek aan de balie van de gemeente.
 nl_BE-nathalie-medium	Goedemorgen, ik kom mijn nieuwe paspoort ophalen.
 nl_NL-ronnie-medium	Dat kan. Hebt u uw afspraakbevestiging bij u?
-nl_BE-nathalie-medium	Natuurlijk, hier is het.
+nl_BE-nathalie-medium	Ja, hier is de bevestiging.
 ```
 
-A single-speaker piece is a script where every line uses the same voice.
+Run `bash render.sh "$(uuidgen).mp3" < script.tsv`. For one speaker, use the same voice on every line.
 
 ## Conventions
 
@@ -88,3 +85,11 @@ A single-speaker piece is a script where every line uses the same voice.
 - **0.45 s silence** between turns.
 - **Mono, 22050 Hz, `libmp3lame -qscale:a 3`.**
 - **File names are UUIDs:** `<uuid>.mp3`, matching the reference in the exam JSON.
+
+## Check the recording
+
+Listen at normal speed with the linked questions and options in front of you. Check each answer
+clue, including any correction, against the saved MP3. If a word is unclear, change the wording
+and check the options again. For example, `vijftien minuten` can support the answer `een kwartier`.
+For a speaking prompt, copy the exact spoken words into `data-transcription`. Keep the script and
+voice names with the working files.
